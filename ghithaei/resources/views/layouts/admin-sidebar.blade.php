@@ -15,7 +15,7 @@
 @endphp
 
 <aside id="sidebar"
-    class="app-sidebar-shell fixed flex flex-col mt-0 top-0 px-5 {{ $sidebarPosition }} text-gray-900 h-screen transition-all duration-300 ease-in-out z-[999999] {{ $sidebarBorder }}"
+    class="app-sidebar-shell fixed flex flex-col mt-0 top-0 px-5 {{ $sidebarPosition }} text-gray-900 h-screen transition-all duration-300 ease-in-out z-[999999] {{ $sidebarBorder }} border-gray-200 dark:border-gray-800 bg-white/80 backdrop-blur dark:bg-gray-900/80"
     x-data="{
         openSubmenus: {},
         init() {

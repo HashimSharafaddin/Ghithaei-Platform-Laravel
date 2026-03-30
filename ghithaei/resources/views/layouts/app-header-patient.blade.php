@@ -86,7 +86,7 @@
 
 
 
-            <x-header.notification-dropdown />
+
 
 
 

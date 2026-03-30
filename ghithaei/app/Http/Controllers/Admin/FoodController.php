@@ -73,8 +73,10 @@ class FoodController extends Controller
             'health_score' => 'nullable|integer|min:0|max:100',
             'sugar_impact' => 'nullable|string|in:low,medium,high',
             'pressure_impact' => 'nullable|string|in:low,medium,high',
-            'recommended_for' => 'nullable|string',
-            'avoid_for' => 'nullable|string',
+            'recommended_for' => 'nullable|array',
+            'recommended_for.*' => 'string',
+            'avoid_for' => 'nullable|array',
+            'avoid_for.*' => 'string',
         ]);
         $validated['is_allowed_diabetes'] = $request->boolean('is_allowed_diabetes');
         $validated['is_allowed_pressure'] = $request->boolean('is_allowed_pressure');
@@ -114,8 +116,10 @@ class FoodController extends Controller
             'health_score' => 'nullable|integer|min:0|max:100',
             'sugar_impact' => 'nullable|string|in:low,medium,high',
             'pressure_impact' => 'nullable|string|in:low,medium,high',
-            'recommended_for' => 'nullable|string',
-            'avoid_for' => 'nullable|string',
+            'recommended_for' => 'nullable|array',
+            'recommended_for.*' => 'string',
+            'avoid_for' => 'nullable|array',
+            'avoid_for.*' => 'string',
         ]);
         $validated['is_allowed_diabetes'] = $request->boolean('is_allowed_diabetes');
         $validated['is_allowed_pressure'] = $request->boolean('is_allowed_pressure');
@@ -137,10 +141,15 @@ class FoodController extends Controller
         return redirect()->route('admin.foods.index')->with('success', translate('deleted_successfully') ?: 'Deleted successfully.');
     }
 
-    protected function normalizeList(?string $value): ?array
+    protected function normalizeList($value): ?array
     {
         if (!$value) {
             return null;
+        }
+
+        if (is_array($value)) {
+            $items = array_values(array_filter(array_map('trim', $value)));
+            return $items ?: null;
         }
 
         $items = array_filter(array_map('trim', preg_split('/[,\n]+/', $value)));

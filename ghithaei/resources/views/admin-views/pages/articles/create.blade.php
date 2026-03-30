@@ -69,11 +69,7 @@
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-4 mt-2">
-                <div>
-                    <label for="reading_time" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">{{ translate('reading_time') ?: 'Reading time (minutes)' }}</label>
-                    <input type="number" id="reading_time" name="reading_time" value="{{ old('reading_time') }}" min="1" max="240" step="1" inputmode="numeric" class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white/90" />
-                </div>
+            <div class="mt-2">
                 <div>
                     <label for="difficulty_level" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">{{ translate('difficulty_level') ?: 'Difficulty level' }}</label>
                     <select id="difficulty_level" name="difficulty_level" class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white/90">

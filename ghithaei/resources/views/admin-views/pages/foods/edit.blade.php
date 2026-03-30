@@ -75,14 +75,29 @@
                     </div>
                 </div>
             </div>
+            @php
+                $segments = [
+                    'diabetes', 'high_sugar', 'low_sugar', 'hypertension', 
+                    'high_cholesterol', 'heart_disease', 'overweight', 'underweight', 
+                    'kidney_disease', 'digestive_issues', 'gluten_free', 'dairy_free', 'pregnancy'
+                ];
+            @endphp
             <div class="grid grid-cols-1 gap-4">
                 <div>
                     <label for="recommended_for" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">{{ translate('recommended_for') ?: 'Recommended for (segments)' }}</label>
-                    <textarea id="recommended_for" name="recommended_for" rows="2" class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white/90" placeholder="{{ translate('segments_hint') ?: 'Example: high_sugar, overweight, hypertension' }}">{{ old('recommended_for', is_array($food->recommended_for) ? implode(', ', $food->recommended_for) : $food->recommended_for) }}</textarea>
+                    <select id="recommended_for" name="recommended_for[]" multiple class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white/90">
+                        @foreach($segments as $segment)
+                            <option value="{{ $segment }}" {{ collect(old('recommended_for', is_array($food->recommended_for) ? $food->recommended_for : []))->contains($segment) ? 'selected' : '' }}>{{ translate($segment) ?: ucfirst(str_replace('_', ' ', $segment)) }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <div>
                     <label for="avoid_for" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">{{ translate('avoid_for') ?: 'Avoid for (segments)' }}</label>
-                    <textarea id="avoid_for" name="avoid_for" rows="2" class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white/90" placeholder="{{ translate('segments_hint') ?: 'Example: kidney_disease, very_high_sugar' }}">{{ old('avoid_for', is_array($food->avoid_for) ? implode(', ', $food->avoid_for) : $food->avoid_for) }}</textarea>
+                    <select id="avoid_for" name="avoid_for[]" multiple class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white/90">
+                        @foreach($segments as $segment)
+                            <option value="{{ $segment }}" {{ collect(old('avoid_for', is_array($food->avoid_for) ? $food->avoid_for : []))->contains($segment) ? 'selected' : '' }}>{{ translate($segment) ?: ucfirst(str_replace('_', ' ', $segment)) }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
             <div class="flex gap-6">
@@ -103,3 +118,14 @@
     </form>
 </div>
 @endsection
+
+@push('scripts')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        new Choices('#recommended_for', { removeItemButton: true, searchEnabled: true, placeholder: true });
+        new Choices('#avoid_for', { removeItemButton: true, searchEnabled: true, placeholder: true });
+    });
+</script>
+@endpush
