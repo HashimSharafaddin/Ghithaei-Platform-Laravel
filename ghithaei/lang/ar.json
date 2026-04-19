@@ -59,6 +59,7 @@
     "support": "الدعم",
     "sign_out": "تسجيل الخروج",
     "menu": "القائمة",
+    "content_import": "إستيراد المحتوى",
     "others": "أخرى",
     "admins": "المسؤولون",
     "admin_roles": "صلاحيات المسؤولين",
@@ -454,5 +455,14 @@
     "medium": "متوسط",
     "advanced": "متقدم",
     "low": "منخفض",
-    "high": "مرتفع"
+    "high": "مرتفع",
+    "content_import_description": "تحميل البيانات لمختلف أنواع المحتوى باستخدام قوالب إكسل.",
+    "import_description_food_categories": "استيراد بيانات تصنيفات الأطعمة.",
+    "import_description_foods": "استيراد العديد من الأطعمة وقيمها الغذائية.",
+    "import_description_articles": "استيراد مقالات توعوية تركز على حالات محددة.",
+    "import_description_tips": "استيراد نصائح مخصصة للمرضى.",
+    "import_description_alerts": "استيراد تنبيهات النظام بناءً على المقاييس الصحية.",
+    "download_template": "تحميل النموذج",
+    "upload_excel_file": "رفع ملف إكسل/CSV",
+    "import_success": "تم استيراد المحتوى بنجاح."
 }

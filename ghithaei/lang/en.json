@@ -12,6 +12,8 @@
     "register": "Sign Up",
     "email": "Email",
     "password": "Password",
+    "add_tip": "Add tip",
+    "content_import": "Import Content",
     "confirm_password": "Confirm Password",
     "current_password": "Current password",
     "current_password_incorrect": "Current password is incorrect",
@@ -166,6 +168,7 @@
     "food_categories": "Food Categories",
     "foods": "Foods",
     "food": "Food",
+    "tips": "Tips",
     "food_category": "Food Category",
     "food_categories_description": "Manage food categories.",
     "add_food_category": "Add Food Category",
@@ -342,5 +345,14 @@
     "medium": "Medium",
     "advanced": "Advanced",
     "low": "Low",
-    "high": "High"
+    "high": "High",
+    "content_import_description": "Upload data for various content types using Excel templates.",
+    "import_description_food_categories": "Import food categories data.",
+    "import_description_foods": "Import multiple foods and their nutritional values.",
+    "import_description_articles": "Import educational articles focusing on specific conditions.",
+    "import_description_tips": "Import tailored tips and advice for patients.",
+    "import_description_alerts": "Import system alerts based on health metrics.",
+    "download_template": "Download Template",
+    "upload_excel_file": "Upload Excel/CSV file",
+    "import_success": "Content imported successfully."
 }

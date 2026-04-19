@@ -449,9 +449,7 @@
                        x-transition:enter-start="opacity-0 translate-x-4"
                        x-transition:enter-end="opacity-100 translate-x-0"
                        class="block h-full overflow-hidden rounded-2xl text-white shadow-sm"
-                       style="{{ $article->image
-                            ? 'background-image: linear-gradient(to top, rgba(15,23,42,.95), rgba(15,23,42,.65)), url(' . asset($article->image) . '); background-size: cover; background-position: center;'
-                            : 'background: radial-gradient(circle at top left, #2563eb33, #0f172a);' }}">
+                       style="background-image: linear-gradient(to top, rgba(15,23,42,.95), rgba(15,23,42,.65)), url('{{ $article->image ? asset($article->image) : asset('images/logo/logo-icon.png') }}'); background-size: cover; background-position: center;">
                         <div class="flex h-full flex-col justify-between p-4">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="inline-flex items-center rounded-full bg-sky-500/90 px-3 py-1 text-[11px] font-semibold">

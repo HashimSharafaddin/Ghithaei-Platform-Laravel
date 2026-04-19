@@ -29,11 +29,8 @@
                                      class="h-full w-full object-cover rounded-t-2xl">
                             </div>
                         @else
-                            <div class="h-48 w-full bg-gray-100 flex items-center justify-center text-xs text-gray-400 dark:bg-gray-800 dark:text-gray-500">
-                                <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 6.75v10.5A2.25 2.25 0 0117.25 19.5H6.75A2.25 2.25 0 014.5 17.25V6.75A2.25 2.25 0 016.75 4.5h10.5A2.25 2.25 0 0119.5 6.75z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 9.75h7.5M8.25 13.5h4.5" />
-                                </svg>
+                            <div class="h-48 w-full bg-gray-100 flex items-center justify-center dark:bg-gray-800">
+                                <img src="{{ asset('images/logo/logo-icon.png') }}" alt="App Logo" class="h-20 w-20 object-contain" style="opacity: 0.3;">
                             </div>
                         @endif
 

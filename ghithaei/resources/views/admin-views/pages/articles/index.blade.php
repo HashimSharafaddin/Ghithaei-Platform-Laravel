@@ -199,14 +199,14 @@
                                     @php
                                         $thumbnail = $a->image
                                             ? (Str::startsWith($a->image, ['http://', 'https://']) ? $a->image : asset($a->image))
-                                            : asset('images/placeholders/article.png');
+                                            : asset('images/logo/logo-icon.png');
                                     @endphp
                                     <div class="h-11 w-11 flex-none overflow-hidden rounded-xl bg-gray-100 ring-1 ring-gray-200/70 dark:bg-gray-800 dark:ring-gray-700">
                                         <img
                                             src="{{ $thumbnail }}"
                                             alt="{{ $a->title }}"
                                             class="h-full w-full object-cover"
-                                            onerror="this.src='{{ asset('images/placeholders/article.png') }}';"
+                                            onerror="this.src='{{ asset('images/logo/logo-icon.png') }}';"
                                         >
                                     </div>
                                     <div class="min-w-0">
@@ -384,14 +384,14 @@
                         @php
                             $thumbnail = $a->image
                                 ? (Str::startsWith($a->image, ['http://', 'https://']) ? $a->image : asset($a->image))
-                                : asset('images/placeholders/article.png');
+                                : asset('images/logo/logo-icon.png');
                         @endphp
                         <div class="h-12 w-12 flex-none overflow-hidden rounded-xl bg-gray-100 ring-1 ring-gray-200/70 dark:bg-gray-800 dark:ring-gray-700">
                             <img
                                 src="{{ $thumbnail }}"
                                 alt="{{ $a->title }}"
                                 class="h-full w-full object-cover"
-                                onerror="this.src='{{ asset('images/placeholders/article.png') }}';"
+                                onerror="this.src='{{ asset('images/logo/logo-icon.png') }}';"
                             >
                         </div>
 

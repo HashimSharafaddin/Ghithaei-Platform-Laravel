@@ -66,6 +66,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('foods', AdminFoodController::class)->names('foods');
         Route::resource('articles', AdminArticleController::class)->names('articles');
         Route::resource('tips', AdminTipController::class)->names('tips');
+        Route::get('/content-import', [App\Http\Controllers\Admin\ContentImportController::class, 'index'])->name('content-import.index');
+        Route::post('/content-import/upload', [App\Http\Controllers\Admin\ContentImportController::class, 'upload'])->name('content-import.upload');
+        Route::get('/content-import/template/{type}', [App\Http\Controllers\Admin\ContentImportController::class, 'downloadTemplate'])->name('content-import.template');
         Route::get('/system-settings', [AdminSystemSettingController::class, 'index'])->name('system-settings.index');
         Route::put('/system-settings', [AdminSystemSettingController::class, 'update'])->name('system-settings.update');
         Route::get('/patients', [AdminPatientController::class, 'index'])->name('patients.index');

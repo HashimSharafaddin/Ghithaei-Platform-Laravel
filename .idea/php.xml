@@ -128,6 +128,8 @@
       <path value="$PROJECT_DIR$/ghithaei/vendor/sebastian/diff" />
       <path value="$PROJECT_DIR$/ghithaei/vendor/sebastian/cli-parser" />
       <path value="$PROJECT_DIR$/ghithaei/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/ghithaei/vendor/openspout/openspout" />
+      <path value="$PROJECT_DIR$/ghithaei/vendor/rap2hpoutre/fast-excel" />
     </include_path>
   </component>
 </project>

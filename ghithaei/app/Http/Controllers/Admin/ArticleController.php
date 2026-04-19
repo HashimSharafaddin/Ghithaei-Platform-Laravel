@@ -7,10 +7,10 @@ use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class ArticleController extends Controller
-{
-    protected function uploadImage(Request $request, string $field, string $folder): ?string
-    {
+class ArticleController extends Controller{
+
+    protected function uploadImage(Request $request, string $field, string $folder): ?string{
+
         if (!$request->hasFile($field) || !$request->file($field)->isValid()) {
             return null;
         }

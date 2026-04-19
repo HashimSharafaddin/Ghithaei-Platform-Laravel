@@ -60,10 +60,17 @@ class MenuHelper{
             [
                 'title' => translate('system') ?: 'System',
                 'items' => [
+
                     [
                         'icon' => 'settings',
                         'name' => translate('system_settings') ?: 'System Settings',
                         'path' => '/admin/system-settings',
+                    ],
+
+                    [
+                        'icon' => 'tables',
+                        'name' => translate('content_import') ?: 'Content Import',
+                        'path' => '/admin/content-import',
                     ],
                 ],
             ],
