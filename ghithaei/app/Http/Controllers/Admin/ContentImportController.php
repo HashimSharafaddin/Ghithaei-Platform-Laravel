@@ -8,16 +8,13 @@ use Rap2hpoutre\FastExcel\FastExcel;
 
 class ContentImportController extends Controller
 {
-    /**
-     * Display the content import page.
-     */
-    public function index()
-    {
+
+    public function index(){
         return view('admin-views.pages.content-import.index');
     }
 
-    public function upload(Request $request)
-    {
+    public function upload(Request $request){
+
         $request->validate([
             'type' => 'required|in:food_categories,foods,articles,tips,alerts',
             'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
