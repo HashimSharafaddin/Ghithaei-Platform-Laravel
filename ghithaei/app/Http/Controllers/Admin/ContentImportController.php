@@ -59,7 +59,7 @@ class ContentImportController extends Controller
             // Validate required fields
             $isValid = true;
             foreach ($requiredColumns as $reqCol) {
-                if (empty(trim($rowData[$reqCol] ?? ''))) {
+                if (empty(trim(isset($rowData[$reqCol]) ? $rowData[$reqCol] : ''))) {
                     $isValid = false;
                     break;
                 }
@@ -177,7 +177,7 @@ class ContentImportController extends Controller
             'alerts' => ['title', 'message', 'alert_type', 'min_value', 'max_value'],
         ];
 
-        return $columns[$type] ?? [];
+        return isset($columns[$type]) ? $columns[$type] : [];
     }
 
     /**
@@ -193,7 +193,7 @@ class ContentImportController extends Controller
             'alerts' => ['title', 'message', 'alert_type'],
         ];
 
-        return $required[$type] ?? [];
+        return isset($required[$type]) ? $required[$type] : [];
     }
 
     /**
